@@ -112,7 +112,7 @@ local function buh_ReplaceEmote(imagepath, textureArgs)
 
     local framenum = TwitchEmotes_GetCurrentFrameNum(animdata)
 
-    -- Preserve native aspect ratio for wide animated emotes in chat (not 16x16 suggestions)
+    -- Standard Blizzard chat or autocomplete suggestions
     if replaceWidth ~= nil and replaceWidth ~= 16 and animdata.frameWidth > 32 then
         return TwitchEmotes_BuildEmoteFrameStringWithDimensions(
             imagepath, animdata, framenum, animdata.frameHeight, animdata.frameWidth
@@ -123,19 +123,30 @@ local function buh_ReplaceEmote(imagepath, textureArgs)
         )
     end
 
-    -- Preserve existing dimensions and offsets on mirrored surfaces (EllesmereUI / Chattynator)
+    -- Mirrored surfaces (EllesmereUI / Chattynator):
+    -- Fix swapped height/width from TwitchEmotes_BuildEmoteFrameString and scale width
+    -- proportionally to whatever line height EllesmereUI uses while keeping offsets.
     local top = framenum * animdata.frameHeight
-    local updated, count = textureArgs:gsub(
-        "^(:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:)[^:]*:[^:]*",
-        function(prefix)
-            return prefix .. top .. ":" .. (top + animdata.frameHeight)
-        end,
-        1
+    local hStr, wStr, middle = textureArgs:match(
+        "^:([^:]*):([^:]*)(:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:)[^:]*:[^:]*"
     )
-    if count == 0 then
+    if not middle then
         return nil
     end
-    return "|T" .. imagepath .. updated .. "|t"
+
+    local h = tonumber(hStr)
+    local w = tonumber(wStr)
+    if h and h > 0 then
+        if h == animdata.frameWidth and w == animdata.frameHeight then
+            h = animdata.frameHeight
+            w = animdata.frameWidth
+        else
+            w = math.floor((h * animdata.frameWidth / animdata.frameHeight) + 0.5)
+        end
+        return "|T" .. imagepath .. ":" .. h .. ":" .. w .. middle .. top .. ":" .. (top + animdata.frameHeight) .. "|t"
+    end
+
+    return "|T" .. imagepath .. ":" .. hStr .. ":" .. wStr .. middle .. top .. ":" .. (top + animdata.frameHeight) .. "|t"
 end
 
 local function buh_UpdateEmoteInFontString(fontstring, widthOverride, heightOverride)
@@ -221,6 +232,20 @@ local function buh_UpdateChattynatorFrame(frame, hyperlinkHandler)
     end
 end
 
+-- Fix initial frame-0 height/width order when TwitchEmotes inserts our animated emotes
+if type(Emoticons_RunReplacement) == "function" then
+    local orig_Emoticons_RunReplacement = Emoticons_RunReplacement
+    Emoticons_RunReplacement = function(msg, senderGUID, msgID)
+        local res = orig_Emoticons_RunReplacement(msg, senderGUID, msgID)
+        if type(res) ~= "string" or issecretvalue(res) then
+            return res
+        end
+        replaceWidth = nil
+        replaceHeight = nil
+        return (res:gsub(CUSTOM_EMOTE_PATTERN, buh_ReplaceEmote))
+    end
+end
+
 -- Hook base addon animator functions instead of overwriting them
 hooksecurefunc("TwitchEmotesAnimator_UpdateEmoteInFontString", buh_UpdateEmoteInFontString)
 hooksecurefunc("TwitchEmotesAnimator_UpdateChatFrame", buh_UpdateChatFrame)
@@ -240,8 +265,7 @@ if type(TwitchEmotesAnimator_RegisterChattynatorFrame) == "function" then
     end)
 end
 
-local originalOnUpdate = TwitchEmotesAnimator_OnUpdate
-if type(originalOnUpdate) == "function" then
+if type(TwitchEmotesAnimator_OnUpdate) == "function" then
     hooksecurefunc("TwitchEmotesAnimator_OnUpdate", function()
         for frame, handler in pairs(buh_ChattynatorFrames) do
             buh_UpdateChattynatorFrame(frame, handler)

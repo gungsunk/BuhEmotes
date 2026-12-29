@@ -9,6 +9,65 @@ Classic - (\World of Warcraft\\\_classic_era_\Interface\AddOns\\)
 
 ## Added emotes
 
+### v25
+
+#### New emotes:
+- 2333
+- DivChillVibe
+- FUH
+- plinkVibe
+- hangover
+- holup
+- tedGift
+- WHATWASTHAT
+- elisPoro
+- zazaBinks
+- HOLY
+- nohit
+- GachiBlacksmith
+- muh
+- JOB
+- gangsta
+- Tarnished
+- divLag
+- LIZUN
+- otagBallin
+- otagWizard
+- Boarsen
+- ummm
+- Suskayge
+- Yump
+- Peepi
+- rodentge
+- GermanFouge
+- PURGE
+- SKILLISSUE
+- scheisse
+- merzge
+- PagMato
+- PagMelon
+- LOGIN
+- teehee
+- SUSPEKT
+- JaJa
+- THIRSTY
+- dontevenjokelad
+- HARAM
+- ewwww
+- TruthNuke
+- oga
+- omeMosquito
+- catReadyToPunch
+- hmmMeeting
+- creatureMeeting
+- BusinessMeeting
+- ErmMeeting
+- emoneySalsa
+- YUH
+
+#### Changed emotes:
+- LFG (animated -> static)
+
 ### v24
 
 #### New emotes:

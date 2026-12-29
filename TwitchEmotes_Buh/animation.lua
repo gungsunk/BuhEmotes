@@ -1,4 +1,26 @@
 basePath = "Interface\\AddOns\\TwitchEmotes_Buh\\emotes\\";
+TwitchEmotes_animation_metadata[basePath .. "DivChillVibe.tga"] = {["nFrames"] = 250, ["frameWidth"] = 34, ["frameHeight"] = 32, ["imageWidth"]= 34, ["imageHeight"]= 8000, ["framerate"] = 50}
+TwitchEmotes_animation_metadata[basePath .. "plinkVibe.tga"] = {["nFrames"] = 33, ["frameWidth"] = 80, ["frameHeight"] = 32, ["imageWidth"]= 80, ["imageHeight"]= 1056, ["framerate"] = 10}
+TwitchEmotes_animation_metadata[basePath .. "Gift.tga"] = {["nFrames"] = 38, ["frameWidth"] = 32, ["frameHeight"] = 32, ["imageWidth"]= 32, ["imageHeight"]= 1216, ["framerate"] = 10}
+TwitchEmotes_animation_metadata[basePath .. "WHATWASTHAT.tga"] = {["nFrames"] = 47, ["frameWidth"] = 66, ["frameHeight"] = 32, ["imageWidth"]= 66, ["imageHeight"]= 1504, ["framerate"] = 33}
+TwitchEmotes_animation_metadata[basePath .. "nohit.tga"] = {["nFrames"] = 245, ["frameWidth"] = 62, ["frameHeight"] = 32, ["imageWidth"]= 62, ["imageHeight"]= 7840, ["framerate"] = 50}
+TwitchEmotes_animation_metadata[basePath .. "GachiBlacksmith.tga"] = {["nFrames"] = 178, ["frameWidth"] = 57, ["frameHeight"] = 32, ["imageWidth"]= 57, ["imageHeight"]= 5696, ["framerate"] = 10}
+TwitchEmotes_animation_metadata[basePath .. "LIZUN.tga"] = {["nFrames"] = 163, ["frameWidth"] = 57, ["frameHeight"] = 32, ["imageWidth"]= 57, ["imageHeight"]= 5216, ["framerate"] = 33}
+TwitchEmotes_animation_metadata[basePath .. "Yump.tga"] = {["nFrames"] = 10, ["frameWidth"] = 32, ["frameHeight"] = 32, ["imageWidth"]= 32, ["imageHeight"]= 320, ["framerate"] = 14}
+TwitchEmotes_animation_metadata[basePath .. "GermanFouge.tga"] = {["nFrames"] = 10, ["frameWidth"] = 86, ["frameHeight"] = 32, ["imageWidth"]= 86, ["imageHeight"]= 320, ["framerate"] = 25}
+TwitchEmotes_animation_metadata[basePath .. "scheisse.tga"] = {["nFrames"] = 5, ["frameWidth"] = 96, ["frameHeight"] = 23, ["imageWidth"]= 96, ["imageHeight"]= 115, ["framerate"] = 20}
+TwitchEmotes_animation_metadata[basePath .. "LOGIN.tga"] = {["nFrames"] = 66, ["frameWidth"] = 57, ["frameHeight"] = 32, ["imageWidth"]= 57, ["imageHeight"]= 2112, ["framerate"] = 33}
+TwitchEmotes_animation_metadata[basePath .. "teehee.tga"] = {["nFrames"] = 57, ["frameWidth"] = 62, ["frameHeight"] = 32, ["imageWidth"]= 62, ["imageHeight"]= 1824, ["framerate"] = 10}
+TwitchEmotes_animation_metadata[basePath .. "JaJa.tga"] = {["nFrames"] = 4, ["frameWidth"] = 32, ["frameHeight"] = 32, ["imageWidth"]= 32, ["imageHeight"]= 128, ["framerate"] = 10}
+TwitchEmotes_animation_metadata[basePath .. "THIRSTY.tga"] = {["nFrames"] = 29, ["frameWidth"] = 39, ["frameHeight"] = 32, ["imageWidth"]= 39, ["imageHeight"]= 928, ["framerate"] = 10}
+TwitchEmotes_animation_metadata[basePath .. "HARAM.tga"] = {["nFrames"] = 46, ["frameWidth"] = 32, ["frameHeight"] = 32, ["imageWidth"]= 32, ["imageHeight"]= 1472, ["framerate"] = 17}
+TwitchEmotes_animation_metadata[basePath .. "ewwww.tga"] = {["nFrames"] = 73, ["frameWidth"] = 32, ["frameHeight"] = 32, ["imageWidth"]= 32, ["imageHeight"]= 2336, ["framerate"] = 33}
+TwitchEmotes_animation_metadata[basePath .. "omeMosquito.tga"] = {["nFrames"] = 30, ["frameWidth"] = 96, ["frameHeight"] = 32, ["imageWidth"]= 96, ["imageHeight"]= 960, ["framerate"] = 10}
+TwitchEmotes_animation_metadata[basePath .. "hmmMeeting.tga"] = {["nFrames"] = 30, ["frameWidth"] = 79, ["frameHeight"] = 32, ["imageWidth"]= 79, ["imageHeight"]= 960, ["framerate"] = 25}
+TwitchEmotes_animation_metadata[basePath .. "ErmMeeting.tga"] = {["nFrames"] = 74, ["frameWidth"] = 79, ["frameHeight"] = 32, ["imageWidth"]= 79, ["imageHeight"]= 2368, ["framerate"] = 20}
+TwitchEmotes_animation_metadata[basePath .. "emoneySalsa.tga"] = {["nFrames"] = 254, ["frameWidth"] = 32, ["frameHeight"] = 32, ["imageWidth"]= 32, ["imageHeight"]= 8128, ["framerate"] = 50}
+TwitchEmotes_animation_metadata[basePath .. "YUH.tga"] = {["nFrames"] = 14, ["frameWidth"] = 38, ["frameHeight"] = 32, ["imageWidth"]= 38, ["imageHeight"]= 448, ["framerate"] = 10}
+
 TwitchEmotes_animation_metadata[basePath .. "docFaint.tga"] = {["nFrames"] = 42, ["frameWidth"] = 32, ["frameHeight"] = 32, ["imageWidth"]= 32, ["imageHeight"]= 1344, ["framerate"] = 32}
 TwitchEmotes_animation_metadata[basePath .. "catPizza.tga"] = {["nFrames"] = 208, ["frameWidth"] = 43, ["frameHeight"] = 32, ["imageWidth"]= 43, ["imageHeight"]= 6656, ["framerate"] = 25}
 TwitchEmotes_animation_metadata[basePath .. "ESPRESSO.tga"] = {["nFrames"] = 41, ["frameWidth"] = 32, ["frameHeight"] = 32, ["imageWidth"]= 32, ["imageHeight"]= 1312, ["framerate"] = 12}
